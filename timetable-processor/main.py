@@ -8,7 +8,7 @@ from models import CourseEntry, Day, TimeSlot, Timetable
 
 TIMETABLE_XLSX_PATH: Final[Path] = Path("data/time-table.xlsx")
 OUTPUT_JSON_PATH: Final[Path] = Path("data/time-table.json")
-ALLOWED_TERMS: Final[set[str]] = {"First half", "Full semester"}
+ALLOWED_TERMS: Final[set[str]] = {"First half", "Full semester", "Both half"}
 
 
 def merge_duplicate_entries(course_entries: List[CourseEntry]) -> None:
