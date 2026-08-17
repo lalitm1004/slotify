@@ -87,7 +87,9 @@
 
     <p>{course.course_name}</p>
 
-    <p class={`text-sm`}>Groups: {course.student_groups.join(",")}</p>
+    <p class={`text-sm text-wrap`}>
+        Groups: {course.student_groups.join(", ")}
+    </p>
 
     <p class={`text-sm`}>
         Open as UWE:
