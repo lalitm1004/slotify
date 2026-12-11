@@ -8,7 +8,6 @@ from models import CourseEntry, Day, TimeSlot, Timetable
 
 TIMETABLE_XLSX_PATH: Final[Path] = Path("data/time-table.xlsx")
 OUTPUT_JSON_PATH: Final[Path] = Path("data/time-table.json")
-ALLOWED_TERMS: Final[set[str]] = {"First half", "Full semester", "Both half"}
 
 
 def merge_duplicate_entries(course_entries: List[CourseEntry]) -> None:
@@ -139,15 +138,16 @@ def populate_clashing_entries(course_entries: List[CourseEntry]) -> None:
 
 def parse_excel_to_timetable() -> Tuple[Timetable, int, int]:
     df = pd.read_excel(TIMETABLE_XLSX_PATH)
-    df["Course Title"] = df["Course Title"].ffill()
-    df = df[df["Term"].fillna("").astype(str).str.strip().isin(ALLOWED_TERMS)].copy()
+    df["Course Name"] = df["Course Name"].ffill()
+    df["Course Code"] = df["Course Code"].ffill()
+    df = df.dropna(subset=["Component"])
 
     df = df.rename(
         columns={
-            "Course Title": "course_name",
+            "Course Name": "course_name",
             "Course Code": "course_code",
             "Component": "component",
-            "Student Block": "student_groups",
+            "Major": "student_groups",
             "Room": "room",
             "Day": "days",
             "Start Time": "start_time",
@@ -169,7 +169,7 @@ def parse_excel_to_timetable() -> Tuple[Timetable, int, int]:
             entry = CourseEntry(
                 course_name=row["course_name"],
                 course_codes=row["course_code"],
-                component=row["Section"],
+                component=row["component"],
                 student_groups=row["student_groups"],
                 timeslots=[timeslot],
                 open_as_uwe=row["open_as_uwe"],

@@ -60,6 +60,9 @@ class TimeSlot(BaseModel):
 
         value = value.strip()
 
+        if value == "No scheduling required":
+            return []
+
         if value in longhand_map:
             return [longhand_map[value]]
 
